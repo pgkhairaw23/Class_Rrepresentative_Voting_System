@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClassVote - Admin Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #e0f7fa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background-color: #00acc1;
+      padding: 15px 30px;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .navmenu {
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .navmenu ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .navmenu ul li {
+      font-size: 18px;
+      padding: 6px 15px;
+      border: 2px solid white;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .navmenu ul li a {
+      text-decoration: none;
+      color: white;
+    }
+
+    .navmenu ul li:hover {
+      background-color: #ff9800;
+      border-color: #ff9800;
+    }
+
+    .navmenu ul li:hover a {
+      color: #fff;
+    }
+
+    .login-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      width: 450px;
+      text-align: center;
+      margin-top: 5%;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .login-box input {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .login-box button {
+      width: 95%;
+      padding: 12px;
+      background: #00acc1;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    .login-box button:hover {
+      background: #008b9a;
+    }
+
+    .login-box p {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .login-box a {
+      color: #00acc1;
+      text-decoration: none;
+    }
+
+    .login-box a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <div class="navbar">
+    <div class="navmenu">
+      <div class="logo">ClassVote</div>
+      <ul>
+        <li><a href="{{ url_for('index') }}">Student Login</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Admin Login -->
+  <div class="login-box">
+    <h2>Admin Login</h2>
+    <form method="POST" action="{{ url_for('admin') }}">
+      <input type="text" name="email" placeholder="Enter username (admin)" required>
+      <input type="password" name="password" placeholder="Enter password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p>Not an admin? <a href="{{ url_for('index') }}">Go to Student Login</a></p>
+  </div>
+</body>
+</html>

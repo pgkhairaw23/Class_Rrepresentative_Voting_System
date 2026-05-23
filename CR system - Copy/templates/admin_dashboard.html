@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClassVote - Admin Dashboard</title>
+  <style>
+    body {
+      background: #E0F7FF;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #00acc1;
+      padding: 15px 30px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .logout-btn {
+      padding: 6px 15px;
+      border: 2px solid #fff;
+      border-radius: 6px;
+      color: #fff;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #ff9800;
+      border-color: #ff9800;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    /* Stats cards */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      margin: 10px 0;
+      font-size: 24px;
+      color: #00acc1;
+    }
+
+    /* Form */
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    form label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    form button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #00acc1;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background: #008b9a;
+    }
+
+    /* Section */
+    .section {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    /* Candidate List */
+    .candidate-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .candidate-item:last-child {
+      border-bottom: none;
+    }
+
+    .remove-btn {
+      background: #ff4d4d;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .remove-btn:hover {
+      background: #cc0000;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">ClassVote</div>
+    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+  </div>
+
+  <div class="container">
+    <h1>Admin Dashboard</h1>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="card">
+        <h2>{{ total_votes }}</h2>
+        <p>Total Votes</p>
+      </div>
+      <div class="card">
+        <h2>{{ total_candidates }}</h2>
+        <p>Candidates</p>
+      </div>
+      <div class="card">
+        <h2>{{ total_students }}</h2>
+        <p>Registered Students</p>
+      </div>
+      <div class="card">
+        <h2>{{ turnout }}%</h2>
+        <p>Turnout</p>
+      </div>
+    </div>
+
+    <!-- Add Candidate -->
+    <form method="POST" action="{{ url_for('add_candidate') }}">
+      <h3>Add New Candidate</h3>
+      <label for="candidateName">Candidate Name</label>
+      <input type="text" name="name" required>
+
+      <label for="candidateClass">Class</label>
+      <select name="class" required>
+        <option value="">Select Class</option>
+        <option>FY-MCA</option>
+        <option>SY-MCA</option>
+      </select>
+
+      <label for="division">Division</label>
+      <select name="division" required>
+        <option value="">Select Division</option>
+        <option>A</option>
+        <option>B</option>
+        <option>C</option>
+      </select>
+
+      <label for="candidateCategory">Category</label>
+      <select name="category" required>
+        <option value="">Select Category</option>
+        <option>Class Representative (CR)</option>
+        <option>Lady Representative (LR)</option>
+        <option>General Secretary</option>
+        <option>Technical Secretary</option>
+        <option>Sports Secretary</option>
+        <option>Cultural Secretary</option>
+      </select>
+
+    
+      <label>Manifesto</label>
+      <textarea name="manifesto" placeholder="Describe Candidate's one Line characterstics"></textarea>
+
+
+      <button type="submit">Add Candidate</button>
+    </form>
+
+    <!-- Manage Candidates -->
+    <div class="section">
+      <h3>Manage Candidates</h3>
+      {% if candidates %}
+        {% for candidate in candidates %}
+          <div class="candidate-item">
+            <div>
+              <strong>{{ candidate.name }}</strong> ({{ candidate.class }})<br>
+              <small>{{ candidate.manifesto }}</small>
+            </div>
+            <form method="POST" action="{{ url_for('remove_candidate', candidate_id=candidate.id) }}">
+              <button type="submit" class="remove-btn">Remove</button>
+            </form>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No candidates yet...</p>
+      {% endif %}
+    </div>
+
+ <h3>Voting Details</h3>
+
+<table border="1" width="100%" cellpadding="8">
+    <tr>
+        <th>Student Email</th>
+        <th>Voted For</th>
+        <th>Category</th>
+    </tr>
+
+    {% for v in voting_details %}
+    <tr>
+        <td>{{ v[0] }}</td>
+        <td>{{ v[1] }}</td>
+        <td>{{ v[2] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+  </div>
+</body>
+</html>

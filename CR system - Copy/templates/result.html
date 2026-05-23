@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClassVote - Results</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #ffffff);
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #0097a7;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .navmenu {
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .navmenu a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      background: rgba(255,255,255,0.2);
+      padding: 8px 20px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    .navmenu a:hover {
+      background: rgba(255,255,255,0.35);
+    }
+
+    /* Title */
+    .page-title {
+      text-align: center;
+      margin: 40px 20px 20px 20px;
+      font-size: 32px;
+      color: #006064;
+      font-weight: 700;
+    }
+
+    /* Container */
+    .results-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 40px auto;
+      max-width: 1200px;
+      gap: 30px;
+    }
+
+    /* Card */
+    .result-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 30px 25px;
+      width: 280px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .result-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .result-card h3 {
+      color: #007c91;
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .result-card p {
+      margin: 5px 0;
+      font-size: 15px;
+      color: #555;
+    }
+
+    .vote-count {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 10px;
+      color: #006064;
+    }
+
+    /* Percentage Bar */
+    .percentage-bar {
+      width: 100%;
+      background: #e0f7fa;
+      border-radius: 20px;
+      margin-top: 12px;
+      height: 20px;
+      overflow: hidden;
+    }
+
+    .fill-bar {
+      height: 100%;
+      background: linear-gradient(to right, #00bcd4, #0097a7);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 20px 0 0 20px;
+      text-align: right;
+      padding-right: 5px;
+      font-size: 13px;
+    }
+
+    /* No results */
+    .no-results {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 18px;
+      color: #555;
+    }
+
+    /* Back button */
+    .back {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .back a {
+      text-decoration: none;
+      background: #0097a7;
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .back a:hover {
+      background: #007c91;
+    }
+
+    @media (max-width: 768px) {
+      .result-card { width: 85%; }
+      .navbar { flex-direction: column; text-align: center; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="navmenu">
+      <div class="logo">ClassVote</div>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <h2 class="page-title">Live Election Results</h2>
+
+  {% if results %}
+    {% set total_votes = results | sum(attribute=4) %}
+    <div class="results-container">
+      {% for r in results %}
+        {% set name = r[0] %}
+        {% set class_name = r[1] %}
+        {% set division = r[2] %}
+        {% set category = r[3] %}
+        {% set votes = r[4] %}
+        {% set percentage = ((votes / total_votes * 100) if total_votes > 0 else 0) | round(1) %}
+        <div class="result-card">
+          <h3>{{ name }}</h3>
+          <p><strong>Category:</strong> {{ category }}</p>
+          <p><strong>Class:</strong> {{ class_name }}</p>
+          <p><strong>Division:</strong> {{ division }}</p>
+          
+          <div class="vote-count">{{ votes }} vote{{ 's' if votes != 1 else '' }} ({{ percentage }}%)</div>
+          <div class="percentage-bar">
+            <div class="fill-bar" style="width: {{ percentage }}%;">{{ percentage }}%</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-results">No candidates or votes yet!</p>
+  {% endif %}
+
+  <div class="back">
+    <a href="{{ url_for('home') }}">← Home Page</a>
+  </div>
+
+</body>
+</html>

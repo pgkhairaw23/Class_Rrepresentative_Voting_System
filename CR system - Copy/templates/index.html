@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClassVote - CR Voting System</title>
+  <style>
+    /* Reset & body styling */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #E0F7FF;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Navbar styling */
+    .navbar {
+      background-color: #00acc1;
+      padding: 15px 30px;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 100%;
+    }
+
+    .navmenu {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .navmenu ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .navmenu ul li {
+      cursor: pointer;
+      transition: color 0.3s, border 0.3s;
+      font-size: 20px;
+      padding: 5px 15px;
+      border: 2px solid white;
+      border-radius: 8px;
+    }
+
+    .navmenu ul li a {
+      text-decoration: none;
+      color: white;
+    }
+
+    .navmenu ul li:hover {
+      background-color: #ff9800;
+      border-color: #ff9800;
+    }
+
+    /* Heading */
+    h3 {
+      font-size: 36px;
+      text-align: center;
+      margin: 60px 0;
+      color: #000;
+    }
+
+    /* Login card */
+    .login-card {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      width: 400px;
+      text-align: center;
+    }
+
+    .login-card p {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .login-card input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .login-card button {
+      padding: 10px 20px;
+      margin: 10px 5px;
+      border-radius: 5px;
+      border: none;
+      background-color: #ff9800;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+
+    .login-card button:hover {
+      background-color: #333;
+    }
+
+    .login-card a {
+      color: blue;
+      text-decoration: none;
+      font-size: 17px;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .login-card {
+        width: 90%;
+        padding: 20px;
+      }
+
+      h3 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="navmenu">
+      <div class="logo">ClassVote</div>
+      <ul>
+        <li><a href="{{ url_for('register') }}">Register</a></li>
+        <li><a href="{{ url_for('admin') }}">Admin</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Heading -->
+  <h3>Welcome to Class Representative Voting System</h3>
+
+  <!-- Login Form -->
+  <div class="login-card">
+    <p>Login Here...</p>
+    <form method="POST" action="{{ url_for('login') }}">
+      <input type="text" name="email" placeholder="Enter E-mail" required><br>
+      <input type="password" name="password" placeholder="Enter Password" required><br>
+      <button type="submit" onclick="homepage()">Login</button>
+      <button type="reset">Reset</button>
+    </form>
+    <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+    <p>If you are Admin? <a href="{{ url_for('admin') }}">Admin</a></p>
+  </div>
+</body>
+<script>
+  function homeapage(){
+    
+  }
+</script>
+</html>
